@@ -121,7 +121,7 @@ export class Store {
   /** Returns true when this mapping is new. */
   putAlias(lid: string, pn: string): boolean {
     const moved = Number(this.#putAlias.run(lid, pn).changes) > 0;
-    if (moved) for (const table of ['raw', 'expiry']) this.#db.prepare(`UPDATE OR REPLACE ${table} SET chat = ? WHERE chat = ?`).run(pn, lid);
+    if (moved) for (const table of ['raw', 'deadlines', 'expiry']) this.#db.prepare(`UPDATE OR REPLACE ${table} SET chat = ? WHERE chat = ?`).run(pn, lid);
     return moved;
   }
   alias(lid: string): string | undefined { return (this.#getAlias.get(lid) as { pn: string } | undefined)?.pn }
